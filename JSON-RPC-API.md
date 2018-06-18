@@ -1,0 +1,112 @@
+**Contents**
+
+- [JSON RPC API](#json-rpc-api)
+  - [JSON RPC API Reference](#json-rpc-api-reference)
+      - [sendTransaction](#sendTransaction)
+        - [Parameters](#parameters)
+        - [Returns](#returns)
+        - [Example](#example)
+      - [getTransactionReceipt](#getTransactionReceipt)
+        - [Parameters](#parameters)
+        - [Returns](#returns)
+        - [Example](#example)
+
+# JSON RPC API
+
+[JSON](http://json.org/) is a lightweight data-interchange format.
+
+[JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
+
+## JSON RPC API Reference
+
+***
+
+#### sendTransaction
+
+Creates new message call transaction or a contract creation, if the data field contains code.
+
+##### Parameters
+
+1. `Object` - The transaction object
+  - `from`: `DATA` - The address the transaction is send from (NQ user friendly format, HEX encoding, or Base64 encoding).
+  - `fromType`: `DATA`, Number - (optional, default: `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+  - `to`: `DATA` - The address the transaction is directed to (NQ user friendly format, HEX encoding, or Base64 encoding).
+  - `toType`: `DATA`, Number - (optional, default: `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+  - `value`: `QUANTITY`  - Integer of the value (in smallest unit) sent with this transaction.
+  - `data`: `DATA`  - (optional, default: `null`) HEX encoded contract parameters or a message.
+
+```js
+params: [{
+  "from": "NQ94 VESA PKTA 9YQ0 XKGC HVH0 Q9DF VSFU STSP",
+  "to": "NQ16 61ET MB3M 2JG6 TBLK BR0D B6EA X6XQ L91U",
+  "value": 100000 // 1 NIM
+}]
+```
+
+##### Returns
+
+`DATA` - the HEX encoded transaction hash.
+
+Use [getTransactionReceipt](#getTransactionReceipt) to get the transaction receipt after the transaction was mined.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getTransactionReceipt
+
+Returns the receipt of a transaction by transaction hash.
+
+**Note** That the receipt is not available for pending transactions.
+
+##### Parameters
+
+1. `DATA` - hash of a transaction
+
+```js
+params: [
+   '465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554'
+]
+```
+
+##### Returns
+
+`Object` - A transaction receipt object, or `null` when no receipt was found:
+
+  - `transactionHash `: `DATA` - HEX encoded hash of the transaction.
+  - `transactionIndex`: `QUANTITY` - Integer of the transactions index position in the block.
+  - `blockHash`: `DATA` - HEX encoded hash of the block where this transaction was in.
+  - `blockNumber`: `QUANTITY` - Block number where this transaction was in.
+  - `confirmations`: `QUANTITY` - Number of confirmations for this transaction (number of blocks on top of the block where this transaction was in).
+  - `timestamp`: `QUANTITY` - Timestamp of the block where this transaction was in.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionReceipt","params":["465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"],"id":1}'
+
+// Result
+{
+"id":1,
+"jsonrpc":"2.0",
+"result": {
+     transactionHash: '465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554',
+     transactionIndex:  1,
+     blockNumber: 11,
+     blockHash: 'c6ef2fc5426d6ad6fd9e2a26abeab0aa2411b7ab17f30a99d3cb96aed1d1055b',
+     confirmations: 5,
+     timestamp: 1529327401
+  }
+}
+```
