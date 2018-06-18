@@ -3,13 +3,7 @@
 - [JSON RPC API](#json-rpc-api)
   - [JSON RPC API Reference](#json-rpc-api-reference)
       - [sendTransaction](#sendTransaction)
-        - [Parameters](#parameters)
-        - [Returns](#returns)
-        - [Example](#example)
       - [getTransactionReceipt](#getTransactionReceipt)
-        - [Parameters](#parameters)
-        - [Returns](#returns)
-        - [Example](#example)
 
 # JSON RPC API
 
@@ -18,8 +12,6 @@
 [JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
 
 ## JSON RPC API Reference
-
-***
 
 #### sendTransaction
 
