@@ -20,24 +20,26 @@ Creates new message call transaction or a contract creation, if the data field c
 ##### Parameters
 
 1. `Object` - The transaction object
-  - `from`: `DATA` - The address the transaction is send from (NQ user friendly format, HEX encoding, or Base64 encoding).
-  - `fromType`: `DATA`, Number - (optional, default: `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `to`: `DATA` - The address the transaction is directed to (NQ user friendly format, HEX encoding, or Base64 encoding).
-  - `toType`: `DATA`, Number - (optional, default: `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `value`: `QUANTITY`  - Integer of the value (in smallest unit) sent with this transaction.
-  - `data`: `DATA`  - (optional, default: `null`) HEX encoded contract parameters or a message.
+  - `from`: `STRING` - The address the transaction is send from (NQ user friendly format, HEX encoding, or Base64 encoding).
+  - `fromType`: `INTEGER` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+  - `to`: `STRING` - The address the transaction is directed to (NQ user friendly format, HEX encoding, or Base64 encoding).
+  - `toType`: `INTEGER` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+  - `value`: `INTEGER`  - Integer of the value (in smallest unit) sent with this transaction.
+  - `fee`: `INTEGER` - Integer of the fee (in smallest unit) for this transaction.
+  - `data`: `STRING` - (optional, default: `null`) HEX encoded contract parameters or a message.
 
 ```js
 params: [{
   "from": "NQ94 VESA PKTA 9YQ0 XKGC HVH0 Q9DF VSFU STSP",
   "to": "NQ16 61ET MB3M 2JG6 TBLK BR0D B6EA X6XQ L91U",
-  "value": 100000 // 1 NIM
+  "value": 100000, // 1 NIM
+  "fee": 0 // 0 NIM
 }]
 ```
 
 ##### Returns
 
-`DATA` - the HEX encoded transaction hash.
+`STRING` - the HEX encoded transaction hash.
 
 Use [getTransactionReceipt](#getTransactionReceipt) to get the transaction receipt after the transaction was mined.
 
@@ -64,7 +66,7 @@ Returns the receipt of a transaction by transaction hash.
 
 ##### Parameters
 
-1. `DATA` - hash of a transaction
+1. `STRING` - HEX encoded hash of a transaction
 
 ```js
 params: [
@@ -76,12 +78,12 @@ params: [
 
 `Object` - A transaction receipt object, or `null` when no receipt was found:
 
-  - `transactionHash `: `DATA` - HEX encoded hash of the transaction.
-  - `transactionIndex`: `QUANTITY` - Integer of the transactions index position in the block.
-  - `blockHash`: `DATA` - HEX encoded hash of the block where this transaction was in.
-  - `blockNumber`: `QUANTITY` - Block number where this transaction was in.
-  - `confirmations`: `QUANTITY` - Number of confirmations for this transaction (number of blocks on top of the block where this transaction was in).
-  - `timestamp`: `QUANTITY` - Timestamp of the block where this transaction was in.
+  - `transactionHash `: `STRING` - HEX encoded hash of the transaction.
+  - `transactionIndex`: `INTEGER` - Integer of the transactions index position in the block.
+  - `blockHash`: `STRING` - HEX encoded hash of the block where this transaction was in.
+  - `blockNumber`: `INTEGER` - Block number where this transaction was in.
+  - `confirmations`: `INTEGER` - Number of confirmations for this transaction (number of blocks on top of the block where this transaction was in).
+  - `timestamp`: `INTEGER` - Timestamp of the block where this transaction was in.
 
 ##### Example
 ```js
