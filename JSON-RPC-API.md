@@ -1,6 +1,7 @@
 **Contents**
 
 - [JSON RPC API](#json-rpc-api)
+  - [remote.js Client](#remotejs-client)
   - [JSON RPC API Reference](#json-rpc-api-reference)
       - [sendTransaction](#sendTransaction)
       - [getTransactionReceipt](#getTransactionReceipt)
@@ -10,6 +11,11 @@
 [JSON](http://json.org/) is a lightweight data-interchange format.
 
 [JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
+
+## remote.js Client
+
+Note that the [remote.js](https://github.com/nimiq-network/core/blob/master/clients/nodejs/remote.js) client is only intended for **direct user interaction** and thus requires all inputs to be made in **NIM** instead of the smallest unit.
+The docs below only apply to the underlying API that can be programatically used by any program.
 
 ## JSON RPC API Reference
 
