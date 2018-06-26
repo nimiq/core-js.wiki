@@ -14,7 +14,7 @@
 
 ## remote.js Client
 
-Note that the [remote.js](https://github.com/nimiq-network/core/blob/master/clients/nodejs/remote.js) client is only intended for **direct user interaction** and thus requires all inputs to be made in **NIM** instead of the smallest unit.
+Note that the [remote.js](https://github.com/nimiq-network/core/blob/master/doc/json-rpc-client.md) client is only intended for **direct user interaction** and thus requires all inputs to be made in **NIM** instead of the smallest unit.
 The docs below only apply to the underlying API that can be programatically used by any program.
 
 ## JSON RPC API Reference
