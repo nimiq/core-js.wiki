@@ -36,7 +36,7 @@
       - [poolConnectionState (TODO)](#poolconnectionstate)
       - [sendRawTransaction (TODO)](#sendrawtransaction)
       - [sendTransaction](#sendtransaction)
-      - [syncing (TODO)](#syncing)
+      - [syncing](#syncing)
 
 # JSON RPC API
 
@@ -1170,31 +1170,38 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see 
 
 #### syncing
 
-Description
+Returns an object with data about the sync status or `false`.
 
 ##### Parameters
 
-1. First parameter
-
-```js
-params: [{
-  // example
-}]
-```
+none
 
 ##### Returns
 
-`STRING` - the HEX encoded transaction hash.
+`Object|Boolean`, An object with sync status data or `false`, when not syncing:
+  - `startingBlock`: `INTEGER` - The block at which the import started (will only be reset, after the sync reached his head)
+  - `currentBlock`: `INTEGER` - The current block, same as `blockNumber`
+  - `highestBlock`: `INTEGER` - The estimated highest block
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"syncing","params":[],"id":1}'
 
 // Result
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+  "result": {
+    startingBlock: '1',
+    currentBlock: '12345',
+    highestBlock: '23456'
+  }
+}
+// Or when not syncing
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": false
 }
 ```
