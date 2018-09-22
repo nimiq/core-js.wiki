@@ -3,8 +3,40 @@
 - [JSON RPC API](#json-rpc-api)
   - [remote.js Client](#remotejs-client)
   - [JSON RPC API Reference](#json-rpc-api-reference)
-      - [sendTransaction](#sendTransaction)
+      - [accounts (TODO)](#accounts)
+      - [blockNumber (TODO)](#blockNumber)
+      - [consensus (TODO)](#consensus)
+      - [constant (TODO)](#constant)
+      - [createAccount (TODO)](#createAccount)
+      - [createRawTransaction (TODO)](#createRawTransaction)
+      - [getAccount (TODO)](#getAccount)
+      - [getBalance (TODO)](#getBalance)
+      - [getBlockByHash (TODO)](#getBlockByHash)
+      - [getBlockByNumber (TODO)](#getBlockByNumber)
+      - [getBlockTransactionCountByHash (TODO)](#getBlockTransactionCountByHash)
+      - [getBlockTransactionCountByNumber (TODO)](#getBlockTransactionCountByNumber)
+      - [getTransactionByBlockHashAndIndex (TODO)](#getTransactionByBlockHashAndIndex)
+      - [getTransactionByBlockNumberAndIndex (TODO)](#getTransactionByBlockNumberAndIndex)
+      - [getTransactionByHash (TODO)](#getTransactionByHash)
       - [getTransactionReceipt](#getTransactionReceipt)
+      - [getTransactionsByAddress (TODO)](#getTransactionsByAddress)
+      - [hashrate (TODO)](#hashrate)
+      - [log (TODO)](#log)
+      - [mempool (TODO)](#mempool)
+      - [mempoolContent (TODO)](#mempoolContent)
+      - [minerAddress (TODO)](#minerAddress)
+      - [minerThreads (TODO)](#minerThreads)
+      - [minFeePerByte (TODO)](#minFeePerByte)
+      - [mining (TODO)](#mining)
+      - [peerCount (TODO)](#peerCount)
+      - [peerList (TODO)](#peerList)
+      - [peerState (TODO)](#peerState)
+      - [pool (TODO)](#pool)
+      - [poolConfirmedBalance (TODO)](#poolConfirmedBalance)
+      - [poolConnectionState (TODO)](#poolConnectionState)
+      - [sendRawTransaction (TODO)](#sendRawTransaction)
+      - [sendTransaction](#sendTransaction)
+      - [syncing (TODO)](#syncing)
 
 # JSON RPC API
 
@@ -19,27 +51,17 @@ The docs below only apply to the underlying API that can be programatically used
 
 ## JSON RPC API Reference
 
-#### sendTransaction
+#### accounts
 
-Creates new message call transaction or a contract creation, if the data field contains code.
+Description
 
 ##### Parameters
 
-1. `Object` - The transaction object
-  - `from`: `STRING` - The address the transaction is send from (NQ user friendly format, HEX encoding, or Base64 encoding).
-  - `fromType`: `INTEGER` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `to`: `STRING` - The address the transaction is directed to (NQ user friendly format, HEX encoding, or Base64 encoding).
-  - `toType`: `INTEGER` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `value`: `INTEGER`  - Integer of the value (in smallest unit) sent with this transaction.
-  - `fee`: `INTEGER` - Integer of the fee (in smallest unit) for this transaction.
-  - `data`: `STRING` - (optional, default: `null`) HEX encoded contract parameters or a message.
+1. First parameter
 
 ```js
 params: [{
-  "from": "NQ94 VESA PKTA 9YQ0 XKGC HVH0 Q9DF VSFU STSP",
-  "to": "NQ16 61ET MB3M 2JG6 TBLK BR0D B6EA X6XQ L91U",
-  "value": 100000, // 1 NIM
-  "fee": 0 // 0 NIM
+  // example
 }]
 ```
 
@@ -47,7 +69,467 @@ params: [{
 
 `STRING` - the HEX encoded transaction hash.
 
-Use [getTransactionReceipt](#getTransactionReceipt) to get the transaction receipt after the transaction was mined.
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### blockNumber
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### consensus
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### constant
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### createAccount
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### createRawTransaction
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getAccount
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getBalance
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getBlockByHash
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getBlockByNumber
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getBlockTransactionCountByHash
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getBlockTransactionCountByNumber
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getTransactionByBlockHashAndIndex
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getTransactionByBlockNumberAndIndex
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### getTransactionByHash
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
 
 ##### Example
 ```js
@@ -108,5 +590,611 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionReceipt","params":
      confirmations: 5,
      timestamp: 1529327401
   }
+}
+```
+
+***
+
+#### getTransactionsByAddress
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### hashrate
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### log
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### mempool
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### mempoolContent
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### minerAddress
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### minerThreads
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### minFeePerByte
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### mining
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### peerCount
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### peerList
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### peerState
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### pool
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### poolConfirmedBalance
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### poolConnectionState
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### sendRawTransaction
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### sendTransaction
+
+Creates new message call transaction or a contract creation, if the data field contains code.
+
+##### Parameters
+
+1. `Object` - The transaction object
+  - `from`: `STRING` - The address the transaction is send from (NQ user friendly format, HEX encoding, or Base64 encoding).
+  - `fromType`: `INTEGER` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+  - `to`: `STRING` - The address the transaction is directed to (NQ user friendly format, HEX encoding, or Base64 encoding).
+  - `toType`: `INTEGER` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+  - `value`: `INTEGER`  - Integer of the value (in smallest unit) sent with this transaction.
+  - `fee`: `INTEGER` - Integer of the fee (in smallest unit) for this transaction.
+  - `data`: `STRING` - (optional, default: `null`) HEX encoded contract parameters or a message.
+
+```js
+params: [{
+  "from": "NQ94 VESA PKTA 9YQ0 XKGC HVH0 Q9DF VSFU STSP",
+  "to": "NQ16 61ET MB3M 2JG6 TBLK BR0D B6EA X6XQ L91U",
+  "value": 100000, // 1 NIM
+  "fee": 0 // 0 NIM
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+Use [getTransactionReceipt](#getTransactionReceipt) to get the transaction receipt after the transaction was mined.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
+}
+```
+
+***
+
+#### syncing
+
+Description
+
+##### Parameters
+
+1. First parameter
+
+```js
+params: [{
+  // example
+}]
+```
+
+##### Returns
+
+`STRING` - the HEX encoded transaction hash.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
 }
 ```
