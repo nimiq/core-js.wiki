@@ -1,4 +1,4 @@
-> This documentation is not yet completed. The Nimiq JSON-RPC interface is inspired by Ethereum, so some elements of [their documentation](https://github.com/ethereum/wiki/wiki/JSON-RPC) apply as well.
+> **This documentation is not yet completed**. The Nimiq JSON-RPC interface is inspired by Ethereum, so some elements of [their documentation](https://github.com/ethereum/wiki/wiki/JSON-RPC) apply as well.
 
 **Contents**
 
