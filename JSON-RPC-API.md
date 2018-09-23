@@ -1193,9 +1193,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"syncing","params":[],"id":1}'
   "id":1,
   "jsonrpc": "2.0",
   "result": {
-    startingBlock: '1',
-    currentBlock: '12345',
-    highestBlock: '23456'
+    "startingBlock": 1,
+    "currentBlock": 12345,
+    "highestBlock": 23456
   }
 }
 // Or when not syncing
