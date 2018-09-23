@@ -8,7 +8,7 @@
       - [consensus (TODO)](#consensus)
       - [constant (TODO)](#constant)
       - [createAccount (TODO)](#createaccount)
-      - [createRawTransaction (TODO)](#createrawtransaction)
+      - [createRawTransaction](#createrawtransaction)
       - [getAccount (TODO)](#getaccount)
       - [getBalance (TODO)](#getbalance)
       - [getBlockByHash (TODO)](#getblockbyhash)
@@ -83,7 +83,44 @@ The docs below only apply to the underlying API that can be programatically used
 
 #### createRawTransaction
 
-(TODO)
+Creates and signs a transaction without sending it. The transaction can then be send via `sendRawTransaction` without accidentally replaying it.
+
+##### Parameters
+
+1. `Object` - The transaction object
+  - `from`: `String` - The address the transaction is send from (NQ user friendly format, HEX encoding, or Base64 encoding).
+  - `fromType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+  - `to`: `String` - The address the transaction is directed to (NQ user friendly format, HEX encoding, or Base64 encoding).
+  - `toType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+  - `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
+  - `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
+  - `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
+
+```js
+params: [{
+  "from": "NQ94 VESA PKTA 9YQ0 XKGC HVH0 Q9DF VSFU STSP",
+  "to": "NQ16 61ET MB3M 2JG6 TBLK BR0D B6EA X6XQ L91U",
+  "value": 100000, // 1 NIM
+  "fee": 0 // 0 NIM
+}]
+```
+
+##### Returns
+
+`String` - the Hex-encoded transaction.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"createRawTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "010000...abcdef"
+}
+```
 
 ***
 
