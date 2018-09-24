@@ -15,8 +15,8 @@
       - [constant (TODO)](#constant)
       - [createAccount (TODO)](#createaccount)
       - [createRawTransaction](#createrawtransaction)
-      - [getAccount (TODO)](#getaccount)
-      - [getBalance (TODO)](#getbalance)
+      - [getAccount](#getaccount)
+      - [getBalance](#getbalance)
       - [getBlockByHash (TODO)](#getblockbyhash)
       - [getBlockByNumber (TODO)](#getblockbynumber)
       - [getBlockTransactionCountByHash (TODO)](#getblocktransactioncountbyhash)
@@ -63,7 +63,7 @@ The Nimiq JSON-RPC API makes use of several simple and complex data types, that 
 
 #### Simple types
 
-- `Integer` - A JSON integer of up to 64 bits. Integers are unsigned by default if not specified otherwise.
+- `Integer` - A JSON integer of up to 64 bits. Integers are unsigned if not specified otherwise.
 - `Float` - A JSON 64-bit floating point number, either as a decimal or using scientific notation.
 - `String` - A JSON string of arbitrary length, if not specified otherwise
 - `Hash`: `String` - A 32-byte hash, using Base64- or Hex-encoding
@@ -102,6 +102,23 @@ Additional fields for Hashed Time-Locked Contracts (`type` = `2`)
 Representation of a Nimiq address in two formats.
 - `id`: [`String`](#simple-types) - Hex-encoded 20 byte address.
 - `address`: [`String`](#simple-types) - User friendly address (NQ-address).
+
+##### `Block`
+Details on a block.
+- `number`: [`String`](#simple-types) - Height of the block.
+- `hash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the block.
+- `pow`: [`String`](#simple-types) - Hex-encoded 32-byte Proof-of-Work hash of the block.
+- `parentHash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the predecessor block.
+- `nonce`: [`Integer`](#simple-types) - The nonce of the block used to fulfill the Proof-of-Work.
+- `bodyHash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the block body merkel root.
+- `accountHash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the accounts tree root.
+- `miner`: [`String`](#simple-types) - Hex-encoded 20 byte address of the miner of the block.
+- `minerAddress`: [`String`](#simple-types) - User friendly address (NQ-address) of the miner of the block.
+- `difficulty`: [`String`](#simple-types) - Block difficulty, encoded as decimal number in string. (`TODO`)
+- `extraData`: [`String`](#simple-types) - Hex-encoded value of the extra data field, maximum of 255 bytes.
+- `size`: [`Integer`](#simple-types) - Block size in byte.
+- `timestamp`: [`Integer`](#simple-types) - UNIX timestamp of the block
+- `transactions`: `Array` - Array of transactions. Either represented by the transaction hash or a [`Transaction`](#transaction) object.
 
 ##### `Transaction`
 Details on a transaction.
@@ -149,7 +166,7 @@ none
 
 ##### Returns
 
-`Account[]`, array of accounts owned by the client.
+[`Account`](#account)`[]`, array of accounts owned by the client.
 
 ##### Example
 ```js
@@ -187,7 +204,7 @@ none
 
 ##### Returns
 
-`Integer` - The current block height the client is on.
+[`Integer`](#simple-types) - The current block height the client is on.
 
 ##### Example
 ```js
@@ -206,7 +223,27 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"blockNumber","params":[],"id":83
 
 #### consensus
 
-(TODO)
+Returns information on the current consensus state.
+
+##### Parameters
+none
+
+##### Returns
+
+[`String`](#simple-types) - String describing the consensus state. `"established"` is the value for a good state, other values indicate bad state.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"consensus","params":[],"id":83}'
+
+// Result
+{
+  "id":83,
+  "jsonrpc": "2.0",
+  "result": "established"
+}
+```
 
 ***
 
@@ -218,7 +255,31 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"blockNumber","params":[],"id":83
 
 #### createAccount
 
-(TODO)
+Creates a new account and stores its private key in the client store.
+
+##### Parameters
+none
+
+##### Returns
+
+[`Wallet`](#wallet) - Information on the wallet that was created using the command.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"createAccount","params":[],"id":83}'
+
+// Result
+{
+  "id":83,
+  "jsonrpc": "2.0",
+  "result": {
+    "id": "c2260ff07885654f8111e71f72967d397ec8c3c0",
+    "address": "NQ30 Q8K0 YU3Q GMJL Y08H UUFP 55KV 75YC HGX0",
+    "publicKey": "b7de7c978a6616d887fd16c62193402ba96c99005034833fbec0c0fe766fdf8b"
+  }
+}
+```
 
 ***
 
@@ -260,39 +321,71 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"createRawTransaction","params":[
 
 #### getAccount
 
-(TODO)
-
-***
-
-#### getBalance (TODO)
-
-Returns the balance of the account of given address.
+Returns details for the account of given address.
 
 ##### Parameters
 
-1. `DATA`, 20 Bytes - address to check for balance.
+1. `Address` - Address to check for balance.
 
 ```js
 params: [
-   '0x407d73d8a49eeb85d32cf465507dd71d507100c1'
+   'ad25610feb43d75307763d3f010822a757027429'
 ]
 ```
 
 ##### Returns
 
-`QUANTITY` - integer of the current balance in smalest unit.
-
+[`Account`](#account) - Details about the account. Returns the default empty basic account for non-existing accounts.
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getBalance","params":["0x407d73d8a49eeb85d32cf465507dd71d507100c1"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBalance","params":["ad25610feb43d75307763d3f010822a757027429"],"id":1}'
 
 // Result
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": 1589724902
+  "result": {
+    "id": "ad25610feb43d75307763d3f010822a757027429",
+    "address": "NQ15 MLJN 23YB 8FBM 61TN 7LYG 2212 LVBG 4V19",
+    "balance": 1200000,  // 12 NIM
+    "type": 0 // Basic
+  }
+}
+```
+
+***
+
+#### getBalance
+
+Returns the balance of the account of given address.
+
+##### Parameters
+
+1. [`Address`](#simple-types) - Address to check for balance.
+
+```js
+params: [
+   'ad25610feb43d75307763d3f010822a757027429'
+]
+```
+
+##### Returns
+
+[`Integer`](#simple-types) - The current balance at the specified address (in smalest unit).
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBalance","params":["ad25610feb43d75307763d3f010822a757027429"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": 1200000 // 12 NIM
 }
 ```
 
