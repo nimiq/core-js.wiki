@@ -61,27 +61,43 @@ The Nimiq JSON-RPC API makes use of several simple and complex data types, that 
 
 #### Simple types
 
-- [`Integer`](#simple-types) - A JSON integer of up to 64 bits. Integers are unsigned by default if not specified otherwise.
-- [`Float`](#simple-types) - A JSON 64-bit floating point number, either as a decimal or using scientific notation.
-- [`String`](#simple-types) - A JSON string of arbitrary length, if not specified otherwise
-- `Hash`: [`String`](#simple-types) - A 32-byte hash, using Base64- or Hex-encoding
-- `Address`: [`String`](#simple-types) - A Nimiq account address, represented in user-friendly address format (NQ-address) or by its underlying 20 bytes, using Base64- or Hex-encoding
+- `Integer` - A JSON integer of up to 64 bits. Integers are unsigned by default if not specified otherwise.
+- `Float` - A JSON 64-bit floating point number, either as a decimal or using scientific notation.
+- `String` - A JSON string of arbitrary length, if not specified otherwise
+- `Hash`: `String` - A 32-byte hash, using Base64- or Hex-encoding
+- `Address`: `String` - A Nimiq account address, represented in user-friendly address format (NQ-address) or by its underlying 20 bytes, using Base64- or Hex-encoding
 
 #### Complex data types
 
 Complex data types are structured as a JSON-object with varioues fields.
 
+##### `Account`
+Details on an account.
+- `id`: [`String`](#simple-types) - Hex-encoded 20 byte address.
+- `address`: [`String`](#simple-types) - User friendly address (NQ-address).
+- `balance`: [`Integer`](#simple-types) - Balance of the account (in smallest unit).
+- `type`: [`Integer`](#simple-types) - The account type associated with the account (BASIC: 0, VESTING: 1, HTLC: 2).
+Additional fields for vesting contracts (`type` = `1`)
+- `owner`: [`String`](#simple-types) - Hex-encoded 20 byte address of the owner of the vesting contract.
+- `ownerAddress`: [`String`](#simple-types) - User friendly address (NQ-address) of the owner of the vesting contract.
+- `vestingStart`: [`Integer`](#simple-types) - The block that the vesting contracted commenced.
+- `vestingStepBlocks`: [`Integer`](#simple-types) - The number of blocks after which some part of the vested funds is released.
+- `vestingStepAmount`: [`Integer`](#simple-types) - The amount (in smallest unit) released every `vestingStepBlocks` blocks.
+- `vestingTotalAmount`: [`Integer`](#simple-types) - The total amount (in smallest unit) that was provided at the contract creation.
+Additional fields for Hashed Time-Locked Contracts (`type` = `2`)
+- `sender`: [`String`](#simple-types) - Hex-encoded 20 byte address of the sender of the HTLC.
+- `senderAddress`: [`String`](#simple-types) - User friendly address (NQ-address) of the sender of the HTLC.
+- `recipient`: [`String`](#simple-types) - Hex-encoded 20 byte address of the recipient of the HTLC.
+- `recipientAddress`: [`String`](#simple-types) - User friendly address (NQ-address) of the recipient of the HTLC.
+- `hashRoot`: [`String`](#simple-types) - Hex-encoded 32 byte hash root.
+- `hashCount`: [`Integer`](#simple-types) - Number of hashes this HTLC is split into
+- `timeout`: [`Integer`](#simple-types) - Block after which the contract can only be used by the original sender to recover funds.
+- `totalAmount`: [`Integer`](#simple-types) - The total amount (in smallest unit) that was provided at the contract creation.
+
 ##### `AddressObject`
 Representation of a Nimiq address in two formats.
 - `id`: [`String`](#simple-types) - Hex-encoded 20 byte address.
 - `address`: [`String`](#simple-types) - User friendly address (NQ-address).
-
-##### `Wallet`
-Details on a wallet.
-- `id`: [`String`](#simple-types) - Hex-encoded 20 byte address.
-- `address`: [`String`](#simple-types) - User friendly address (NQ-address).
-- `publicKey`: [`String`](#simple-types) - Hex-encoded 32 byte Ed25519 public key.
-- `privateKey`: [`String`](#simple-types) (optional) - Hex-encoded 32 byte Ed25519 private key.
 
 ##### `Transaction`
 Details on a transaction.
@@ -109,6 +125,13 @@ Details on a transaction that is not yet send.
 - `value`: [`Integer`](#simple-types)  - Integer of the value (in smallest unit) sent with this transaction.
 - `fee`: [`Integer`](#simple-types) - Integer of the fee (in smallest unit) for this transaction.
 - `data`: [`String`](#simple-types) - (optional, default: `null`) Hex-encoded contract parameters or a message.
+
+##### `Wallet`
+Details on a wallet.
+- `id`: [`String`](#simple-types) - Hex-encoded 20 byte address.
+- `address`: [`String`](#simple-types) - User friendly address (NQ-address).
+- `publicKey`: [`String`](#simple-types) - Hex-encoded 32 byte Ed25519 public key.
+- `privateKey`: [`String`](#simple-types) (optional) - Hex-encoded 32 byte Ed25519 private key.
 
 ### Methods
 
