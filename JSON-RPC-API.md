@@ -61,11 +61,11 @@ The Nimiq JSON-RPC API makes use of several simple and complex data types, that 
 
 #### Simple types
 
-- `Integer` - A JSON integer of up to 64 bits. Integers are unsigned by default if not specified otherwise.
-- `Float` - A JSON 64-bit floating point number, either as a decimal or using scientific notation.
-- `String` - A JSON string of arbitrary length, if not specified otherwise
-- `Hash`: `String` - A 32-byte hash, using Base64- or Hex-encoding
-- `Address`: `String` - A Nimiq account address, represented in user-friendly address format (NQ-address) or by its underlying 20 bytes, using Base64- or Hex-encoding
+- [`Integer`](#simple-types) - A JSON integer of up to 64 bits. Integers are unsigned by default if not specified otherwise.
+- [`Float`](#simple-types) - A JSON 64-bit floating point number, either as a decimal or using scientific notation.
+- [`String`](#simple-types) - A JSON string of arbitrary length, if not specified otherwise
+- `Hash`: [`String`](#simple-types) - A 32-byte hash, using Base64- or Hex-encoding
+- `Address`: [`String`](#simple-types) - A Nimiq account address, represented in user-friendly address format (NQ-address) or by its underlying 20 bytes, using Base64- or Hex-encoding
 
 #### Complex data types
 
@@ -73,42 +73,42 @@ Complex data types are structured as a JSON-object with varioues fields.
 
 ##### `AddressObject`
 Representation of a Nimiq address in two formats.
-- `id`: `String` - Hex-encoded 20 byte address.
-  - `address`: `String` - User friendly address (NQ-address).
+- `id`: [`String`](#simple-types) - Hex-encoded 20 byte address.
+- `address`: [`String`](#simple-types) - User friendly address (NQ-address).
 
 ##### `Wallet`
 Details on a wallet.
-- `id`: `String` - Hex-encoded 20 byte address.
-- `address`: `String` - User friendly address (NQ-address).
-- `publicKey`: `String` - Hex-encoded 32 byte Ed25519 public key.
-- `privateKey`: `String` (optional) - Hex-encoded 32 byte Ed25519 private key.
+- `id`: [`String`](#simple-types) - Hex-encoded 20 byte address.
+- `address`: [`String`](#simple-types) - User friendly address (NQ-address).
+- `publicKey`: [`String`](#simple-types) - Hex-encoded 32 byte Ed25519 public key.
+- `privateKey`: [`String`](#simple-types) (optional) - Hex-encoded 32 byte Ed25519 private key.
 
 ##### `Transaction`
 Details on a transaction.
-- `hash`: `String` - Hex-encoded hash of the transaction.
-- `blockHash`: `String` (optional) - Hex-encoded hash of the block containing the transaction.
-- `blockNumber`: `Integer` (optional) - Height of the block containing the transaction.
-- `timestamp`: `Integer` (optional) - UNIX timestamp of the block containing the transaction.
-- `confirmations`: `Integer` (optional, default: `0`) - Number of confirmations of the block containing the transaction.
-- `transactionIndex`: `Integer` (optional) - Index of the transaction in the block.
-- `from`: `String` - Hex-encoded address of the sending account.
-- `fromAddress`: `String` - Nimiq user friendly address (NQ-address) of the sending account.
-- `to`: `String` - Hex-encoded address of the recipient account.
-- `toAddress`: `String` - Nimiq user friendly address (NQ-address) of the recipient account.
-- `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
-- `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
-- `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
-- `flags`: `Integer` - Bit-encoded transaction flags.
+- `hash`: [`String`](#simple-types) - Hex-encoded hash of the transaction.
+- `blockHash`: [`String`](#simple-types) (optional) - Hex-encoded hash of the block containing the transaction.
+- `blockNumber`: [`Integer`](#simple-types) (optional) - Height of the block containing the transaction.
+- `timestamp`: [`Integer`](#simple-types) (optional) - UNIX timestamp of the block containing the transaction.
+- `confirmations`: [`Integer`](#simple-types) (optional, default: `0`) - Number of confirmations of the block containing the transaction.
+- `transactionIndex`: [`Integer`](#simple-types) (optional) - Index of the transaction in the block.
+- `from`: [`String`](#simple-types) - Hex-encoded address of the sending account.
+- `fromAddress`: [`String`](#simple-types) - Nimiq user friendly address (NQ-address) of the sending account.
+- `to`: [`String`](#simple-types) - Hex-encoded address of the recipient account.
+- `toAddress`: [`String`](#simple-types) - Nimiq user friendly address (NQ-address) of the recipient account.
+- `value`: [`Integer`](#simple-types)  - Integer of the value (in smallest unit) sent with this transaction.
+- `fee`: [`Integer`](#simple-types) - Integer of the fee (in smallest unit) for this transaction.
+- `data`: [`String`](#simple-types) - (optional, default: `null`) Hex-encoded contract parameters or a message.
+- `flags`: [`Integer`](#simple-types) - Bit-encoded transaction flags.
 
 ##### `OutgoingTransaction`
 Details on a transaction that is not yet send.
 - `from`: [`Address`](#simple-types) - The address the transaction is send from.
-- `fromType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+- `fromType`: [`Integer`](#simple-types) - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
 - `to`: [`Address`](#simple-types) - The address the transaction is directed to.
-- `toType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-- `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
-- `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
-- `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
+- `toType`: [`Integer`](#simple-types) - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+- `value`: [`Integer`](#simple-types)  - Integer of the value (in smallest unit) sent with this transaction.
+- `fee`: [`Integer`](#simple-types) - Integer of the fee (in smallest unit) for this transaction.
+- `data`: [`String`](#simple-types) - (optional, default: `null`) Hex-encoded contract parameters or a message.
 
 ### Methods
 
@@ -189,7 +189,7 @@ Creates and signs a transaction without sending it. The transaction can then be 
 
 ##### Parameters
 
-1. [`OutgoingTransaction`](#complex-data-types) - The transaction object
+1. [`OutgoingTransaction`](#outgoingtransaction) - The transaction object
 
 ```js
 params: [{
@@ -289,8 +289,8 @@ Returns information about a transaction by block hash and transaction index posi
 
 ##### Parameters
 
-1. `String` - Hex-encoded hash of the block containing the transaction
-2. `Integer` - Index of the transaction in the block
+1. [`Hash`](#simple-types) - Hash of the block containing the transaction
+2. [`Integer`](#simple-types) - Index of the transaction in the block
 
 ```js
 params: [{
@@ -301,7 +301,7 @@ params: [{
 
 ##### Returns
 
-[`Transaction`](#complex-data-types) - A transaction object or `null` when no transaction was found.
+[`Transaction`](#transaction) - A transaction object or `null` when no transaction was found.
 
 ##### Example
 ```js
@@ -339,8 +339,8 @@ Returns information about a transaction by block number and transaction index po
 
 ##### Parameters
 
-1. `Integer` - Height of the block containing the transaction
-2. `Integer` - Index of the transaction in the block
+1. [`Integer`](#simple-types) - Height of the block containing the transaction
+2. [`Integer`](#simple-types) - Index of the transaction in the block
 
 ```js
 params: [
@@ -351,7 +351,7 @@ params: [
 
 ##### Returns
 
-[`Transaction`](#complex-data-types) - A transaction object or `null` when no transaction was found.
+[`Transaction`](#transaction) - A transaction object or `null` when no transaction was found.
 
 ##### Example
 ```js
@@ -389,7 +389,7 @@ Returns the information about a transaction requested by transaction hash.
 
 ##### Parameters
 
-1. `String` - Hex-encoded hash of a transaction
+1. [`Hash`](#simple-types) - Hash of a transaction
 
 ```js
 params: [
@@ -399,7 +399,7 @@ params: [
 
 ##### Returns
 
-[`Transaction`](#complex-data-types) - A transaction object or `null` when no transaction was found.
+[`Transaction`](#transaction) - A transaction object or `null` when no transaction was found.
 
 ##### Example
 ```js
@@ -439,7 +439,7 @@ Returns the receipt of a transaction by transaction hash.
 
 ##### Parameters
 
-1. `String` - Hex-encoded hash of a transaction
+1. [`String`](#simple-types) - Hex-encoded hash of a transaction
 
 ```js
 params: [
@@ -451,12 +451,12 @@ params: [
 
 `Object` - A transaction receipt object, or `null` when no receipt was found:
 
-  - `transactionHash `: `String` - Hex-encoded hash of the transaction.
-  - `transactionIndex`: `Integer` - Integer of the transactions index position in the block.
-  - `blockHash`: `String` - Hex-encoded hash of the block where this transaction was in.
-  - `blockNumber`: `Integer` - Block number where this transaction was in.
-  - `confirmations`: `Integer` - Number of confirmations for this transaction (number of blocks on top of the block where this transaction was in).
-  - `timestamp`: `Integer` - Timestamp of the block where this transaction was in.
+  - `transactionHash `: [`String`](#simple-types) - Hex-encoded hash of the transaction.
+  - `transactionIndex`: [`Integer`](#simple-types) - Integer of the transactions index position in the block.
+  - `blockHash`: [`String`](#simple-types) - Hex-encoded hash of the block where this transaction was in.
+  - `blockNumber`: [`Integer`](#simple-types) - Block number where this transaction was in.
+  - `confirmations`: [`Integer`](#simple-types) - Number of confirmations for this transaction (number of blocks on top of the block where this transaction was in).
+  - `timestamp`: [`Integer`](#simple-types) - Timestamp of the block where this transaction was in.
 
 ##### Example
 ```js
@@ -638,7 +638,7 @@ Sends a signed message call transaction or a contract creation, if the data fiel
 
 ##### Parameters
 
-1. `String` - The hex encoded signed transaction
+1. [`String`](#simple-types) - The hex encoded signed transaction
 
 ```js
 params: [
@@ -671,7 +671,7 @@ Creates new message call transaction or a contract creation, if the data field c
 
 ##### Parameters
 
-1. [`OutgoingTransaction`](#complex-data-types) - The transaction object
+1. [`OutgoingTransaction`](#outgoingtransaction) - The transaction object
 
 ```js
 params: [{
@@ -714,9 +714,9 @@ none
 ##### Returns
 
 `Object|Boolean`, An object with sync status data or `false`, when not syncing:
-  - `startingBlock`: `INTEGER` - The block at which the import started (will only be reset, after the sync reached his head)
-  - `currentBlock`: `INTEGER` - The current block, same as `blockNumber`
-  - `highestBlock`: `INTEGER` - The estimated highest block
+  - `startingBlock`: [`Integer`](#simple-types) - The block at which the import started (will only be reset, after the sync reached his head)
+  - `currentBlock`: [`Integer`](#simple-types) - The current block, same as `blockNumber`
+  - `highestBlock`: [`Integer`](#simple-types) - The estimated highest block
 
 ##### Example
 ```js
