@@ -6,8 +6,10 @@
   - [remote.js Client](#remotejs-client)
   - [JSON RPC API Reference](#json-rpc-api-reference)
     - [Common data types](#common-data-types)
+      - [Simple types](#simple-types)
+      - [Complex data types](#complex-data-types)
     - [Methods](#methods)
-      - [accounts (TODO)](#accounts)
+      - [accounts](#accounts)
       - [blockNumber (TODO)](#blocknumber)
       - [consensus (TODO)](#consensus)
       - [constant (TODO)](#constant)
@@ -135,7 +137,7 @@ Details on a wallet.
 
 ### Methods
 
-#### accounts (TODO)
+#### accounts
 
 Returns a list of addresses owned by client.
 
@@ -145,7 +147,7 @@ none
 
 ##### Returns
 
-`Array of ADDRESS`, 20 Bytes - addresses owned by the client.
+`Account[]`, array of accounts owned by the client.
 
 ##### Example
 ```js
@@ -156,7 +158,19 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accounts","params":[],"id":1}'
 {
   "id": 1,
   "jsonrpc": "2.0",
-  "result": [{id: "0x407d73d8a49eeb85d32cf465507dd71d507100c1", address: ""}]
+  "result": [
+    {
+      "id": "ad25610feb43d75307763d3f010822a757027429",
+      "address": "NQ15 MLJN 23YB 8FBM 61TN 7LYG 2212 LVBG 4V19",
+      "balance": 1200000,  // 12 NIM
+      "type": 0 // Basic
+    }, {
+      "id": "824aa01033c89595479bab9d8deb3fc3a3e65e2d",
+      "address": "NQ44 G95A 041K R2AR AHUT MEEQ TSRY QEHX CPHD",
+      "balance": 2400000, // 24 NIM
+      "type": 0 // Basic
+    }
+  ]
 }
 ```
 
