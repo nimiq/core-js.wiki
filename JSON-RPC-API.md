@@ -96,9 +96,9 @@ Complex data types are structured as a JSON-object with varioues fields.
   - `flags`: `Integer` - Bit-encoded transaction flags.
 
 - `OutgoingTransaction`: `Object` - Details on a transaction that is not yet send.
-  - `from`: `[Address](#simple-types)` - The address the transaction is send from.
+  - `from`: [`Address`](#simple-types) - The address the transaction is send from.
   - `fromType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `to`: `[Address](#simple-types)` - The address the transaction is directed to.
+  - `to`: [`Address`](#simple-types) - The address the transaction is directed to.
   - `toType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
   - `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
   - `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
