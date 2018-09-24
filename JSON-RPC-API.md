@@ -79,6 +79,7 @@ Details on an account.
 - `address`: [`String`](#simple-types) - User friendly address (NQ-address).
 - `balance`: [`Integer`](#simple-types) - Balance of the account (in smallest unit).
 - `type`: [`Integer`](#simple-types) - The account type associated with the account (BASIC: 0, VESTING: 1, HTLC: 2).
+
 Additional fields for vesting contracts (`type` = `1`)
 - `owner`: [`String`](#simple-types) - Hex-encoded 20 byte address of the owner of the vesting contract.
 - `ownerAddress`: [`String`](#simple-types) - User friendly address (NQ-address) of the owner of the vesting contract.
@@ -86,6 +87,7 @@ Additional fields for vesting contracts (`type` = `1`)
 - `vestingStepBlocks`: [`Integer`](#simple-types) - The number of blocks after which some part of the vested funds is released.
 - `vestingStepAmount`: [`Integer`](#simple-types) - The amount (in smallest unit) released every `vestingStepBlocks` blocks.
 - `vestingTotalAmount`: [`Integer`](#simple-types) - The total amount (in smallest unit) that was provided at the contract creation.
+
 Additional fields for Hashed Time-Locked Contracts (`type` = `2`)
 - `sender`: [`String`](#simple-types) - Hex-encoded 20 byte address of the sender of the HTLC.
 - `senderAddress`: [`String`](#simple-types) - User friendly address (NQ-address) of the sender of the HTLC.
