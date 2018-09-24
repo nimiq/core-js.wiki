@@ -71,40 +71,44 @@ The Nimiq JSON-RPC API makes use of several simple and complex data types, that 
 
 Complex data types are structured as a JSON-object with varioues fields.
 
-- `AddressObject` : `Object` - Representation of a Nimiq address in two formats.
-  - `id`: `String` - Hex-encoded 20 byte address.
+##### `AddressObject`
+Representation of a Nimiq address in two formats.
+- `id`: `String` - Hex-encoded 20 byte address.
   - `address`: `String` - User friendly address (NQ-address).
 
-- `Wallet`: `Object` - Details on a wallet.
-  - `id`: `String` - Hex-encoded 20 byte address.
-  - `address`: `String` - User friendly address (NQ-address).
-  - `publicKey`: `String` - Hex-encoded 32 byte Ed25519 public key.
-  - `privateKey`: `String` (optional) - Hex-encoded 32 byte Ed25519 private key.
+##### `Wallet`
+Details on a wallet.
+- `id`: `String` - Hex-encoded 20 byte address.
+- `address`: `String` - User friendly address (NQ-address).
+- `publicKey`: `String` - Hex-encoded 32 byte Ed25519 public key.
+- `privateKey`: `String` (optional) - Hex-encoded 32 byte Ed25519 private key.
 
-- `Transaction`: `Object` - Details on a transaction.
-  - `hash`: `String` - Hex-encoded hash of the transaction.
-  - `blockHash`: `String` (optional) - Hex-encoded hash of the block containing the transaction.
-  - `blockNumber`: `Integer` (optional) - Height of the block containing the transaction.
-  - `timestamp`: `Integer` (optional) - UNIX timestamp of the block containing the transaction.
-  - `confirmations`: `Integer` (optional, default: `0`) - Number of confirmations of the block containing the transaction.
-  - `transactionIndex`: `Integer` (optional) - Index of the transaction in the block.
-  - `from`: `String` - Hex-encoded address of the sending account.
-  - `fromAddress`: `String` - Nimiq user friendly address (NQ-address) of the sending account.
-  - `to`: `String` - Hex-encoded address of the recipient account.
-  - `toAddress`: `String` - Nimiq user friendly address (NQ-address) of the recipient account.
-  - `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
-  - `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
-  - `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
-  - `flags`: `Integer` - Bit-encoded transaction flags.
+##### `Transaction`
+Details on a transaction.
+- `hash`: `String` - Hex-encoded hash of the transaction.
+- `blockHash`: `String` (optional) - Hex-encoded hash of the block containing the transaction.
+- `blockNumber`: `Integer` (optional) - Height of the block containing the transaction.
+- `timestamp`: `Integer` (optional) - UNIX timestamp of the block containing the transaction.
+- `confirmations`: `Integer` (optional, default: `0`) - Number of confirmations of the block containing the transaction.
+- `transactionIndex`: `Integer` (optional) - Index of the transaction in the block.
+- `from`: `String` - Hex-encoded address of the sending account.
+- `fromAddress`: `String` - Nimiq user friendly address (NQ-address) of the sending account.
+- `to`: `String` - Hex-encoded address of the recipient account.
+- `toAddress`: `String` - Nimiq user friendly address (NQ-address) of the recipient account.
+- `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
+- `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
+- `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
+- `flags`: `Integer` - Bit-encoded transaction flags.
 
-- `OutgoingTransaction`: `Object` - Details on a transaction that is not yet send.
-  - `from`: [`Address`](#simple-types) - The address the transaction is send from.
-  - `fromType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `to`: [`Address`](#simple-types) - The address the transaction is directed to.
-  - `toType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
-  - `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
-  - `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
+##### `OutgoingTransaction`
+Details on a transaction that is not yet send.
+- `from`: [`Address`](#simple-types) - The address the transaction is send from.
+- `fromType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+- `to`: [`Address`](#simple-types) - The address the transaction is directed to.
+- `toType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
+- `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
+- `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
+- `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
 
 ### Methods
 
