@@ -173,9 +173,37 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"createRawTransaction","params":[
 
 ***
 
-#### getBalance
+#### getBalance (TODO)
 
-(TODO)
+Returns the balance of the account of given address.
+
+##### Parameters
+
+1. `DATA`, 20 Bytes - address to check for balance.
+
+```js
+params: [
+   '0x407d73d8a49eeb85d32cf465507dd71d507100c1'
+]
+```
+
+##### Returns
+
+`QUANTITY` - integer of the current balance in smalest unit.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBalance","params":["0x407d73d8a49eeb85d32cf465507dd71d507100c1"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": 1589724902
+}
+```
 
 ***
 
