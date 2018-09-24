@@ -22,15 +22,15 @@
       - [getTransactionByHash](#gettransactionbyhash)
       - [getTransactionReceipt](#gettransactionreceipt)
       - [getTransactionsByAddress (TODO)](#gettransactionsbyaddress)
-      - [hashrate (TODO)](#hashrate)
+      - [hashrate](#hashrate)
       - [log (TODO)](#log)
       - [mempool (TODO)](#mempool)
       - [mempoolContent (TODO)](#mempoolcontent)
       - [minerAddress (TODO)](#mineraddress)
       - [minerThreads (TODO)](#minerthreads)
       - [minFeePerByte (TODO)](#minfeeperbyte)
-      - [mining (TODO)](#mining)
-      - [peerCount (TODO)](#peercount)
+      - [mining](#mining)
+      - [peerCount](#peercount)
       - [peerList (TODO)](#peerlist)
       - [peerState (TODO)](#peerstate)
       - [pool (TODO)](#pool)
@@ -53,15 +53,56 @@ The docs below only apply to the underlying API that can be programatically used
 
 ## JSON RPC API Reference
 
-#### accounts
+#### accounts (TODO)
 
-(TODO)
+Returns a list of addresses owned by client.
+
+
+##### Parameters
+none
+
+##### Returns
+
+`Array of ADDRESS`, 20 Bytes - addresses owned by the client.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"accounts","params":[],"id":1}'
+
+// Result
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": [{id: "0x407d73d8a49eeb85d32cf465507dd71d507100c1", address: ""}]
+}
+```
 
 ***
 
 #### blockNumber
 
-(TODO)
+Returns the height of most recent block.
+
+##### Parameters
+none
+
+##### Returns
+
+`Integer` - The current block height the client is on.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"blockNumber","params":[],"id":83}'
+
+// Result
+{
+  "id":83,
+  "jsonrpc": "2.0",
+  "result": 1207
+}
+```
 
 ***
 
@@ -382,7 +423,28 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionReceipt","params":
 
 #### hashrate
 
-(TODO)
+Returns the number of hashes per second that the node is mining with.
+
+##### Parameters
+none
+
+##### Returns
+
+`Float` - number of hashes per second.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"hashrate","params":[],"id":1}'
+
+// Result
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": 52982.2731
+}
+
+```
 
 ***
 
@@ -424,13 +486,54 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionReceipt","params":
 
 #### mining
 
-(TODO)
+Returns `true` if client is actively mining new blocks.
+
+##### Parameters
+none
+
+##### Returns
+
+`Boolean` - returns `true` of the client is mining, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"mining","params":[],"id":1}'
+
+// Result
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": true
+}
+
+```
 
 ***
 
 #### peerCount
 
-(TODO)
+Returns number of peers currently connected to the client.
+
+##### Parameters
+none
+
+##### Returns
+
+`Number` - integer of the number of connected peers.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"peerCount","params":[],"id":1}'
+
+// Result
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": 12
+}
+```
 
 ***
 
