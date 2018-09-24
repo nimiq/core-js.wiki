@@ -5,6 +5,8 @@
 - [JSON RPC API](#json-rpc-api)
   - [remote.js Client](#remotejs-client)
   - [JSON RPC API Reference](#json-rpc-api-reference)
+    - [Common data types](#common-data-types)
+    - [Methods](#methods)
       - [accounts (TODO)](#accounts)
       - [blockNumber (TODO)](#blocknumber)
       - [consensus (TODO)](#consensus)
@@ -40,18 +42,18 @@
       - [sendTransaction](#sendtransaction)
       - [syncing](#syncing)
 
-# JSON RPC API
+# JSON-RPC API
 
 [JSON](http://json.org/) is a lightweight data-interchange format.
 
 [JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
 
-## remote.js Client
+### remote.js Client
 
 Note that the [remote.js](https://github.com/nimiq-network/core/blob/master/doc/json-rpc-client.md) client is only intended for **direct user interaction** and thus requires all inputs to be made in **NIM** instead of the smallest unit.
 The docs below only apply to the underlying API that can be programatically used by any program.
 
-## JSON RPC API Reference
+## JSON-RPC API Reference
 
 ### Common data types
 
@@ -183,14 +185,7 @@ Creates and signs a transaction without sending it. The transaction can then be 
 
 ##### Parameters
 
-1. `Object` - The transaction object
-  - `from`: `String` - The address the transaction is send from (NQ user friendly format, HEX encoding, or Base64 encoding).
-  - `fromType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `to`: `String` - The address the transaction is directed to (NQ user friendly format, HEX encoding, or Base64 encoding).
-  - `toType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
-  - `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
-  - `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
+1. [`OutgoingTransaction`](#complex-data-types) - The transaction object
 
 ```js
 params: [{
@@ -302,7 +297,7 @@ params: [{
 
 ##### Returns
 
-`Object` - A transaction object or `null` when no transaction was found. See [getTransactionByHash](#gettransactionbyhash) for details.
+[`Transaction`](#complex-data-types) - A transaction object or `null` when no transaction was found.
 
 ##### Example
 ```js
@@ -352,7 +347,7 @@ params: [
 
 ##### Returns
 
-`Object` - A transaction object or `null` when no transaction was found. See [getTransactionByHash](#gettransactionbyhash) for details.
+[`Transaction`](#complex-data-types) - A transaction object or `null` when no transaction was found.
 
 ##### Example
 ```js
@@ -400,22 +395,7 @@ params: [
 
 ##### Returns
 
-`Object` - A transaction object or `null` when no transaction was found:
-
-  - `hash`: `String` - Hex-encoded hash of the transaction.
-  - `blockHash`: `String` - Hex-encoded hash of the block containing the transaction, or `null` when not yet mined.
-  - `blockNumber`: `Integer` - Height of the block containing the transaction, or `null` when not yet mined.
-  - `timestamp`: `Integer` - UNIX timestamp of the block containing the transaction, or `null` when not yet mined.
-  - `confirmations`: `Integer` - Number of confirmations of the block containing the transaction, or `null` when not yet mined.
-  - `transactionIndex`: `Integer` - Index of the transaction in the block, or `null` when not yet mined.
-  - `from`: `String` - Hex-encoded address of the sending account.
-  - `fromAddress`: `String` - Nimiq NQ address of the sending account.
-  - `to`: `String` - Hex-encoded address of the recipient account.
-  - `toAddress`: `String` - Nimiq NQ address of the recipient account.
-  - `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
-  - `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
-  - `data`: `String` - (optional, default: `null`) Hex-encoded contract parameters or a message.
-  - `flags`: Integer - Bit-encoded transaction flags.
+[`Transaction`](#complex-data-types) - A transaction object or `null` when no transaction was found.
 
 ##### Example
 ```js
@@ -687,14 +667,7 @@ Creates new message call transaction or a contract creation, if the data field c
 
 ##### Parameters
 
-1. `Object` - The transaction object
-  - `from`: `String` - The address the transaction is send from (NQ user friendly format, HEX encoding, or Base64 encoding).
-  - `fromType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `to`: `String` - The address the transaction is directed to (NQ user friendly format, HEX encoding, or Base64 encoding).
-  - `toType`: `Integer` - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
-  - `value`: `Integer`  - Integer of the value (in smallest unit) sent with this transaction.
-  - `fee`: `Integer` - Integer of the fee (in smallest unit) for this transaction.
-  - `data`: `String` - (optional, default: `null`) HEX encoded contract parameters or a message.
+1. [`OutgoingTransaction`](#complex-data-types) - The transaction object
 
 ```js
 params: [{
