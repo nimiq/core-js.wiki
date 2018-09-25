@@ -1,4 +1,4 @@
-> **This documentation is not yet completed**. The Nimiq JSON-RPC interface is inspired by Ethereum, so some elements of [their documentation](https://github.com/ethereum/wiki/wiki/JSON-RPC) apply as well.
+> **This documentation is not yet completed**. You can check the [JSON-RPC server implementation](https://github.com/nimiq-network/core/blob/master/clients/nodejs/modules/JsonRpcServer.js) for details on non-documented methods. 
 
 **Contents**
 
@@ -10,22 +10,22 @@
       - [Complex data types](#complex-data-types)
     - [Methods](#methods)
       - [accounts](#accounts)
-      - [blockNumber (TODO)](#blocknumber)
-      - [consensus (TODO)](#consensus)
+      - [blockNumber](#blocknumber)
+      - [consensus](#consensus)
       - [constant (TODO)](#constant)
-      - [createAccount (TODO)](#createaccount)
+      - [createAccount](#createaccount)
       - [createRawTransaction](#createrawtransaction)
       - [getAccount](#getaccount)
       - [getBalance](#getbalance)
-      - [getBlockByHash (TODO)](#getblockbyhash)
-      - [getBlockByNumber (TODO)](#getblockbynumber)
-      - [getBlockTransactionCountByHash (TODO)](#getblocktransactioncountbyhash)
-      - [getBlockTransactionCountByNumber (TODO)](#getblocktransactioncountbynumber)
+      - [getBlockByHash](#getblockbyhash)
+      - [getBlockByNumber](#getblockbynumber)
+      - [getBlockTransactionCountByHash](#getblocktransactioncountbyhash)
+      - [getBlockTransactionCountByNumber](#getblocktransactioncountbynumber)
       - [getTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
       - [getTransactionByBlockNumberAndIndex](#gettransactionbyblocknumberandindex)
       - [getTransactionByHash](#gettransactionbyhash)
       - [getTransactionReceipt](#gettransactionreceipt)
-      - [getTransactionsByAddress (TODO)](#gettransactionsbyaddress)
+      - [getTransactionsByAddress](#gettransactionsbyaddress)
       - [hashrate](#hashrate)
       - [log (TODO)](#log)
       - [mempool (TODO)](#mempool)
@@ -393,25 +393,166 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBalance","params":["ad25610fe
 
 #### getBlockByHash
 
-(TODO)
+Returns information about a block by hash.
+
+##### Parameters
+
+1. [`Hash`](#simple-types) - Hash of the block to gather information on.
+2. `Boolean` (optional, default `false`) - If `true` it returns the full transaction objects, if `false` only the hashes of the transactions.
+
+```js
+params: [
+  "14c91f6d6f3a0b62271e546bb09461231ab7e4d1ddc2c3e1b93de52d48a1da87",
+  false
+]
+```
+
+##### Returns
+
+[`Block`](#block) - A block object or `null` when no block was found.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":["14c91f6d6f3a0b62271e546bb09461231ab7e4d1ddc2c3e1b93de52d48a1da87", false],"id":1}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "number": 20,
+    "hash": "14c91f6d6f3a0b62271e546bb09461231ab7e4d1ddc2c3e1b93de52d48a1da87",
+    "pow": "000008df8cfee0a3b1dde716aec59df53fd3d984ae2220565b90d0aae5fa3153",
+    "parentHash": "1a7306ecd1d1dff4d921c985e5cbc084275bfa6a8bed68549c3275d1c38614f6",
+    "nonce": 67426,
+    "bodyHash": "9c29ffd4da6ce51e1618cd0eb70731ff8e63c14ec2092424ac6e25f2983dd42f",
+    "accountsHash": "27aa836a72b9eea1b5d890a0e20a9dfa5ada50d3a00e9788836144c0e85627d8",
+    "miner": "0000000000000000000000000000000000000000",
+    "minerAddress": "NQ07 0000 0000 0000 0000 0000 0000 0000 0000",
+    "difficulty": "1.1886029345",
+    "extraData": "4d696e65642077697468206c6f76652062792053696d6f6e",
+    "size": 230,
+    "timestamp": 1523727013,
+    "transactions": []
+  },
+  "id": 1
+}
+```
 
 ***
 
 #### getBlockByNumber
+Returns information about a block by block number.
 
-(TODO)
+##### Parameters
+
+1. [`Integer`](#simple-types) - The height of the block to gather information on.
+2. `Boolean` (optional, default `false`) - If `true` it returns the full transaction objects, if `false` only the hashes of the transactions.
+
+```js
+params: [
+  "14c91f6d6f3a0b62271e546bb09461231ab7e4d1ddc2c3e1b93de52d48a1da87",
+  false
+]
+```
+
+##### Returns
+
+[`Block`](#block) - A block object or `null` when no block was found.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":[20, false],"id":1}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "number": 20,
+    "hash": "14c91f6d6f3a0b62271e546bb09461231ab7e4d1ddc2c3e1b93de52d48a1da87",
+    "pow": "000008df8cfee0a3b1dde716aec59df53fd3d984ae2220565b90d0aae5fa3153",
+    "parentHash": "1a7306ecd1d1dff4d921c985e5cbc084275bfa6a8bed68549c3275d1c38614f6",
+    "nonce": 67426,
+    "bodyHash": "9c29ffd4da6ce51e1618cd0eb70731ff8e63c14ec2092424ac6e25f2983dd42f",
+    "accountsHash": "27aa836a72b9eea1b5d890a0e20a9dfa5ada50d3a00e9788836144c0e85627d8",
+    "miner": "0000000000000000000000000000000000000000",
+    "minerAddress": "NQ07 0000 0000 0000 0000 0000 0000 0000 0000",
+    "difficulty": "1.1886029345",
+    "extraData": "4d696e65642077697468206c6f76652062792053696d6f6e",
+    "size": 230,
+    "timestamp": 1523727013,
+    "transactions": []
+  },
+  "id": 1
+}
+```
 
 ***
 
 #### getBlockTransactionCountByHash
 
-(TODO)
+Returns the number of transactions in a block from a block matching the given block hash.
+
+##### Parameters
+
+1. [`Hash`](#simple-types) - Hash of the block.
+
+```js
+params: [
+  "dfe7d166f2c86bd10fa4b1f29cd06c13228f893167ce9826137c85758645572f"
+]
+```
+
+##### Returns
+
+[`Integer`](#simple-types) - Number of transactions in the block found, or `null`, when no block was found.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockTransactionCountByHash","params":["dfe7d166f2c86bd10fa4b1f29cd06c13228f893167ce9826137c85758645572f"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": 46
+}
+```
 
 ***
 
 #### getBlockTransactionCountByNumber
 
-(TODO)
+Returns the number of transactions in a block matching the given block number.
+
+##### Parameters
+
+1. [`Integer`](#simple-types) - Height of the block.
+
+```js
+params: [
+  76415
+]
+```
+
+##### Returns
+
+[`Integer`](#simple-types) - Number of transactions in the block found, or `null`, when no block was found.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockTransactionCountByNumber","params":[76415],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": 46
+}
+```
 
 ***
 
@@ -425,10 +566,10 @@ Returns information about a transaction by block hash and transaction index posi
 2. [`Integer`](#simple-types) - Index of the transaction in the block
 
 ```js
-params: [{
+params: [
   "dfe7d166f2c86bd10fa4b1f29cd06c13228f893167ce9826137c85758645572f",
   20
-}]
+]
 ```
 
 ##### Returns
@@ -438,7 +579,7 @@ params: [{
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":["dfe7d166f2c86bd10fa4b1f29cd06c13228f893167ce9826137c85758645572f", 20],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionByBlockHashAndIndex","params":["dfe7d166f2c86bd10fa4b1f29cd06c13228f893167ce9826137c85758645572f", 20],"id":1}'
 
 // Result
 {
@@ -488,7 +629,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[76415,20],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionByBlockNumberAndIndex","params":[76415,20],"id":1}'
 
 // Result
 {
@@ -571,7 +712,7 @@ Returns the receipt of a transaction by transaction hash.
 
 ##### Parameters
 
-1. [`String`](#simple-types) - Hex-encoded hash of a transaction
+1. [`Hash`](#simple-types) - Hash of a transaction
 
 ```js
 params: [
@@ -597,9 +738,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionReceipt","params":
 
 // Result
 {
-"id":1,
-"jsonrpc":"2.0",
-"result": {
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": {
     transactionHash: '465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554',
     transactionIndex:  1,
     blockNumber: 11,
@@ -614,7 +755,59 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionReceipt","params":
 
 #### getTransactionsByAddress
 
-(TODO)
+Returns the latest transactions successfully performed by or for an address.
+
+**Note** That this information might change when blocks are rewinded on the local state due to forks.
+
+##### Parameters 
+
+1. [`Address`](#simple-types) - Address of which transactions should be gathered.
+2. [`Integer`](#simple-types) (optional, default `1000`) - Number of transactions that shall be returned.
+
+```js
+params: [
+  "NQ69 9A4A MB83 HXDQ 4J46 BH5R 4JFF QMA9 C3GN"
+]
+```
+
+##### Returns
+
+[`Transaction`](#transaction)`[]` - Array of transactions linked to the requested address. 
+
+**Note** The array will not contain more than the requested amount of transactions, but might contain less, even when more transactions happened. Any interpretation of the length of this array might result in worng assumptions.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsByAddress","params":["NQ69 9A4A MB83 HXDQ 4J46 BH5R 4JFF QMA9 C3GN"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": [
+    {
+      "hash": "745e19018e785cd8f05219578cceb6620d32f9c500ea1e4e9c0e416216984fe7",
+      "blockHash": "119657593bf6ac9e2b2a46ce28cd36a016ee0277f585235297c6a1e01b918a24",
+      "blockNumber": 79569,
+      "timestamp": 1528487555,
+      "confirmations": 156156,
+      "transactionIndex": 0,
+      "from": "4a88aaad038f9b8248865c4b9249efc554960e16",
+      "fromAddress": "NQ69 9A4A MB83 HXDQ 4J46 BH5R 4JFF QMA9 C3GN",
+      "to": "ad25610feb43d75307763d3f010822a757027429",
+      "toAddress": "NQ15 MLJN 23YB 8FBM 61TN 7LYG 2212 LVBG 4V19",
+      "value": 8000000000000,
+      "fee": 0,
+      "data": null,
+      "flags": 0
+    },
+    {...},
+    {...},
+    {...}
+  ]
+}
+```
 
 ***
 
