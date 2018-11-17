@@ -19,6 +19,7 @@
       - [getBalance](#getbalance)
       - [getBlockByHash](#getblockbyhash)
       - [getBlockByNumber](#getblockbynumber)
+      - [getBlockTemplate](#getblocktemplate)
       - [getBlockTransactionCountByHash](#getblocktransactioncountbyhash)
       - [getBlockTransactionCountByNumber](#getblocktransactioncountbynumber)
       - [getTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
@@ -26,6 +27,7 @@
       - [getTransactionByHash](#gettransactionbyhash)
       - [getTransactionReceipt](#gettransactionreceipt)
       - [getTransactionsByAddress](#gettransactionsbyaddress)
+      - [getWork](#getwork)
       - [hashrate](#hashrate)
       - [log (TODO)](#log)
       - [mempool (TODO)](#mempool)
@@ -42,6 +44,7 @@
       - [poolConnectionState (TODO)](#poolconnectionstate)
       - [sendRawTransaction](#sendrawtransaction)
       - [sendTransaction](#sendtransaction)
+      - [submitBlock](#submitblock)
       - [syncing](#syncing)
 
 # JSON-RPC API
@@ -490,6 +493,37 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":[20, fa
 
 ***
 
+#### getBlockTemplate
+
+Returns a template to build the next block for mining. This will consider pool instructions when connected to a pool.
+
+##### Parameters
+
+1. [`Address`](#simple-types) - The address to use as a miner for this block. This overrides the address provided during startup or from the pool.
+2. [`String`](#simple-types) - Hex-encoded value for the extra data field. This overrides the address provided during startup or from the pool.
+
+##### Returns
+
+`Object` - A block template object.
+- `header`: `Object`
+  - `version`: [`Integer`](#simple-types) - Version in block header.
+  - `prevHash`: [`String`](#simple-types) - 32-byte hex-encoded hash of the previous block.
+  - `interlinkHash`: [`String`](#simple-types) - 32-byte hex-encoded hash of the interlink.
+  - `accountsHash`: [`String`](#simple-types) - 32-byte hex-encoded hash of the accounts tree.
+  - `nBits`: [`Integer`](#simple-types) - Compact form of the hash target for this block.
+  - `height`: [`Integer`](#simple-types) - Height of the block in the block chain (also known as block number).
+- `interlink`: [`String`](#simple-types) - Hex-encoded interlink
+- `body`: `Object`
+  - `hash`: [`String`](#simple-types) - 32-byte hex-encoded hash of the block body.
+  - `minerAddr`: [`String`](#simple-types) - 20-byte hex-encoded miner address.
+  - `extraData`: [`String`](#simple-types) - Hex-encoded value of the extra data field.
+  - `transactions`: [`String`](#simple-types)`[]` - Array of hex-encoded transactions for this block.
+  - `prunedAccounts`: [`String`](#simple-types)`[]` - Array of hex-encoded pruned accounts for this block.
+  - `merkleHashes`: [`String`](#simple-types)`[]` - Array of hex-encoded hashes that verify the path of the miner address in the merkle tree. This can be used to change the miner address easily.
+- `target`: [`Integer`](#simple-types) - Compact form of the hash target to submit a block to this client.
+
+***
+
 #### getBlockTransactionCountByHash
 
 Returns the number of transactions in a block from a block matching the given block hash.
@@ -811,6 +845,27 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionsByAddress","param
 
 ***
 
+#### getWork
+
+
+Returns instructions to mine the next block. This will consider pool instructions when connected to a pool.
+
+##### Parameters
+
+1. [`Address`](#simple-types) - The address to use as a miner for this block. This overrides the address provided during startup or from the pool.
+2. [`String`](#simple-types) - Hex-encoded value for the extra data field. This overrides the address provided during startup or from the pool.
+
+##### Returns
+
+`Object` - Mining work instructions
+
+- `data`: [`String`](#simple-types) - Hex-encoded block header. This is what should be passed through the hash function. The last 4 bytes describe the nonce, the 4 bytes before are the current timestamp. Most implementations allow the miner to arbitrarily choose the nonce and to update the timestamp without requesting new work instructions.
+- `suffix`: [`String`](#simple-types) - Hex-encoded block without the header. When passing a mining result to [`submitBlock`](#submitblock), append the suffix to the `data` string with selected nonce.
+- `target`: [`Integer`](#simple-types) - Compact form of the hash target to submit a block to this client.
+- `algorithm` [`String`](#simple-types) - Field to describe the algorithm used to mine the block. Always `nimiq-argon2` for now.
+
+***
+
 #### hashrate
 
 Returns the number of hashes per second that the node is mining with.
@@ -1025,6 +1080,20 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see 
   "result": "465a63b73aa0b9b54b777be9a585ea00b367a17898ad520e1f22cb2c986ff554"
 }
 ```
+
+***
+
+#### submitBlock
+
+Submits a block to the node. When the block is valid, the node will forward it to other nodes in the network.
+
+##### Parameters
+
+[`String`](#simple-types) - Hex-encoded full block (including header, interlink and body). When submitting work from [`getWork`](#getwork), remember to include the `suffix`.
+
+##### Returns
+
+nothing
 
 ***
 
