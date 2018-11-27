@@ -30,7 +30,7 @@
       - [getWork](#getwork)
       - [hashrate](#hashrate)
       - [log (TODO)](#log)
-      - [mempool (TODO)](#mempool)
+      - [mempool](#mempool)
       - [mempoolContent (TODO)](#mempoolcontent)
       - [minerAddress (TODO)](#mineraddress)
       - [minerThreads (TODO)](#minerthreads)
@@ -901,7 +901,39 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"hashrate","params":[],"id":1}'
 
 #### mempool
 
-(TODO)
+Returns information on the current mempool situation. This will provide an overview of the number of transactions sorted into buckets based on their fee per byte (in smallest unit).
+
+##### Parameters
+none
+
+##### Returns
+
+`Object` - Mempool information
+
+- `total`: [`Integer`](#simple-types) - Total number of pending transactions in mempool.
+- `buckets` [`Integer`](#simple-types)`[]` - Array containing a subset of fee per byte buckets from `[10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0]` that currently have more than one transaction.
+- any of the numbers present in `buckets`: [`Integer`](#simple-types) - Number of transaction in the bucket. A transaction is assigned to the highest bucket of a value lower than its fee per byte value.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"mempool","params":[],"id":1}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "0": 2,
+    "2": 1,
+    "total": 3,
+    "buckets": [
+      2,
+      0
+    ]
+  },
+  "id": "1"
+}
+```
 
 ***
 
