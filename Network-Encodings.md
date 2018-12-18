@@ -31,6 +31,10 @@ A chunk is encoded as follows:
 | `uint8_t` | `tag`    | Chunk counter. Begins at 0 and is incremented with each chunk. After 255 it resets back to 0.
 | `binary` | `chunk`  | Chunk content. |
 
+## Connections
+
+Chunks are currently transmitted over two types of connections.
+
 ### WebSockets
 
  * Needs a publicly addressable node that listens for incoming connections.
