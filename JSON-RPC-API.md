@@ -29,7 +29,7 @@
       - [getTransactionsByAddress](#gettransactionsbyaddress)
       - [getWork](#getwork)
       - [hashrate](#hashrate)
-      - [log (TODO)](#log)
+      - [log](#log)
       - [mempool](#mempool)
       - [mempoolContent (TODO)](#mempoolcontent)
       - [minerAddress (TODO)](#mineraddress)
@@ -895,7 +895,25 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"hashrate","params":[],"id":1}'
 
 #### log
 
-(TODO)
+Sets the log level of the node.
+
+##### Parameters
+
+1. [`String`](#simple-types) - Tag: If '*' the log level is set globally, otherwise the log level is applied only on this tag.
+2. [`String`](#simple-types) - Minimum log level to display. (Valid options: `trace`, `verbose`, `debug`, `info`, `warn`, `error`, `assert`)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"log","params":["BaseConsensus", "debug"],"id":1}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "result": true,
+  "id": "1"
+}
+```
 
 ***
 
