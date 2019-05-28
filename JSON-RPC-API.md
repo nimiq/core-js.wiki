@@ -108,7 +108,7 @@ Representation of a Nimiq address in two formats.
 
 ##### `Block`
 Details on a block.
-- `number`: [`String`](#simple-types) - Height of the block.
+- `number`: [`Integer`](#simple-types) - Height of the block.
 - `hash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the block.
 - `pow`: [`String`](#simple-types) - Hex-encoded 32-byte Proof-of-Work hash of the block.
 - `parentHash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the predecessor block.
@@ -141,7 +141,7 @@ Details on a transaction.
 - `flags`: [`Integer`](#simple-types) - Bit-encoded transaction flags.
 
 ##### `OutgoingTransaction`
-Details on a transaction that is not yet send.
+Details on a transaction that is not yet sent.
 - `from`: [`Address`](#simple-types) - The address the transaction is send from.
 - `fromType`: [`Integer`](#simple-types) - (optional, default: 0, `Account.Type.BASIC`) The account type at the given address (BASIC: 0, VESTING: 1, HTLC: 2).
 - `to`: [`Address`](#simple-types) - The address the transaction is directed to.
