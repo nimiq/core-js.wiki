@@ -466,7 +466,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":[20, false],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByNumber","params":[20, false],"id":1}'
 
 // Result
 {
