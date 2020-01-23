@@ -113,7 +113,7 @@ Details on a block.
 - `pow`: [`String`](#simple-types) - Hex-encoded 32-byte Proof-of-Work hash of the block.
 - `parentHash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the predecessor block.
 - `nonce`: [`Integer`](#simple-types) - The nonce of the block used to fulfill the Proof-of-Work.
-- `bodyHash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the block body merkel root.
+- `bodyHash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the block body Merkle root.
 - `accountHash`: [`String`](#simple-types) - Hex-encoded 32-byte hash of the accounts tree root.
 - `miner`: [`String`](#simple-types) - Hex-encoded 20 byte address of the miner of the block.
 - `minerAddress`: [`String`](#simple-types) - User friendly address (NQ-address) of the miner of the block.
