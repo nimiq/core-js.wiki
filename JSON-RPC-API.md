@@ -808,7 +808,7 @@ params: [
 
 [`Transaction`](#transaction)`[]` - Array of transactions linked to the requested address. 
 
-**Note** The array will not contain more than the requested amount of transactions, but might contain less, even when more transactions happened. Any interpretation of the length of this array might result in worng assumptions.
+**Note** The array will not contain more than the requested amount of transactions, but might contain less, even when more transactions happened. Any interpretation of the length of this array might result in wrong assumptions.
 
 ##### Example
 ```js
