@@ -32,7 +32,7 @@
       - [log](#log)
       - [mempool](#mempool)
       - [mempoolContent](#mempoolcontent)
-      - [minerAddress (TODO)](#mineraddress)
+      - [minerAddress](#mineraddress)
       - [minerThreads (TODO)](#minerthreads)
       - [minFeePerByte (TODO)](#minfeeperbyte)
       - [mining](#mining)
@@ -1047,7 +1047,27 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"mempoolContent","params":[true],
 
 #### minerAddress
 
-(TODO)
+Returns the miner address.
+
+##### Parameters
+none
+
+##### Returns
+
+[`String`](#simple-types) - The miner address configured on the node.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"minerAddress","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": "NQ39 NY67 X0F0 UTQE 0YER 4JEU B67L UPP8 G0FM",
+    "id": 1
+}
+```
 
 ***
 
