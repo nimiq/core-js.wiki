@@ -981,7 +981,67 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"mempool","params":[],"id":1}'
 
 #### mempoolContent
 
-(TODO)
+Returns transactions that are currently in the mempool.
+
+##### Parameters
+
+1. `Boolean` (optional, default is `false`) - if `true` includes full transactions, if `false` includes only transaction hashes
+
+##### Returns
+
+[`Transaction`](#transaction)`[]` or [`String`](#simple-types)`[]` - Array of transactions (either represented by the transaction hash or a transaction object). 
+
+##### Example (default, hashes only)
+```js
+// Request 
+curl -X POST --data '{"jsonrpc":"2.0","method":"mempoolContent","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": [
+        "5bb722c2afe25c18ba33d453b3ac2c90ac278c595cc92f6188c8b699e8fb006a",
+        "9cd9c1d0ffcaebfcfe86bc2ae73b4e82a488de99c8e3faef92b05432bb94519c"
+    ],
+    "id": 1
+}
+```
+##### Example (with full transactions)
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"mempoolContent","params":[true],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "hash": "5bb722c2afe25c18ba33d453b3ac2c90ac278c595cc92f6188c8b699e8fb006a",
+            "from": "f3a2a520967fb046deee40af0c68c3dc43ef3238",
+            "fromAddress": "NQ04 XEHA A84N FXQ4 DPPE 82PG QS63 TH1X XCHQ",
+            "to": "ca9e687c4e760e5d6dd4a789c577cefe1338ad2c",
+            "toAddress": "NQ77 RAF6 GY2E EQ75 STEL LX4U AVXE YQ9K HB9C",
+            "value": 9286543536,
+            "fee": 1380,
+            "data": null,
+            "flags": 0
+        },
+        {
+            "hash": "9cd9c1d0ffcaebfcfe86bc2ae73b4e82a488de99c8e3faef92b05432bb94519c",
+            "from": "f3a2a520967fb046deee40af0c68c3dc43ef3238",
+            "fromAddress": "NQ04 XEHA A84N FXQ4 DPPE 82PG QS63 TH1X XCHQ",
+            "to": "d497b15fe0857394f3e485c87e00fa44270fcd4d",
+            "toAddress": "NQ60 SJBT 2PY0 GMRR 9UY4 GP47 U07S 8GKG YKAD",
+            "value": 1038143325,
+            "fee": 1380,
+            "data": null,
+            "flags": 0
+        }
+    ],
+    "id": 1
+}
+```
 
 ***
 
