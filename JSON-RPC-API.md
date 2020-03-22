@@ -12,7 +12,7 @@
       - [accounts](#accounts)
       - [blockNumber](#blocknumber)
       - [consensus](#consensus)
-      - [constant (TODO)](#constant)
+      - [constant](#constant)
       - [createAccount](#createaccount)
       - [createRawTransaction](#createrawtransaction)
       - [getAccount](#getaccount)
@@ -252,7 +252,31 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"consensus","params":[],"id":83}'
 
 #### constant
 
-(TODO)
+Returns or overrides a constant value. 
+
+When no parameter is given, it returns the value of the constant. When giving a value as parameter, it sets the constant to the given value. To reset the constant to the default value, the parameter `"reset"` should be used.
+
+##### Parameters
+
+1. [`String`](#simple-types) - The class and name of the constant (format should be `Class.CONSTANT`).
+1. [`Integer`](#simple-types) (optional) - The new value of the constant or `"reset"`.
+
+##### Returns
+
+[`Integer`](#simple-types)- The value of the constant.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"constant","params":["BaseConsensus.MAX_ATTEMPTS_TO_FETCH", 10],"id":83}'
+
+// Result
+{
+  "id":83,
+  "jsonrpc": "2.0",
+  "result": 10
+}
+```
 
 ***
 
