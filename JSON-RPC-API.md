@@ -40,8 +40,8 @@
       - [peerList](#peerlist)
       - [peerState](#peerstate)
       - [pool](#pool)
-      - [poolConfirmedBalance (TODO)](#poolconfirmedbalance)
-      - [poolConnectionState (TODO)](#poolconnectionstate)
+      - [poolConfirmedBalance](#poolconfirmedbalance)
+      - [poolConnectionState](#poolconnectionstate)
       - [sendRawTransaction](#sendrawtransaction)
       - [sendTransaction](#sendtransaction)
       - [submitBlock](#submitblock)
@@ -1357,13 +1357,53 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"pool","params":["us.sushipool.co
 
 #### poolConfirmedBalance
 
-(TODO)
+Returns the confirmed mining pool balance.
+
+##### Parameters
+none
+
+##### Returns
+
+[`Integer`](#simple-types) - The confirmed mining pool balance (in smallest unit).
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"poolConfirmedBalance","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": 12000,
+    "id": 1
+}
+```
 
 ***
 
 #### poolConnectionState
 
-(TODO)
+Returns the connection state to mining pool.
+
+##### Parameters
+none
+
+##### Returns
+
+[`Integer`](#simple-types) - The mining pool connection state (CONNECTED: 0, CONNECTING: 1, CLOSED: 2).
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"poolConnectionState","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": 0,
+    "id": 1
+}
+```
 
 ***
 
