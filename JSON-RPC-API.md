@@ -34,7 +34,7 @@
       - [mempoolContent](#mempoolcontent)
       - [minerAddress](#mineraddress)
       - [minerThreads](#minerthreads)
-      - [minFeePerByte (TODO)](#minfeeperbyte)
+      - [minFeePerByte](#minfeeperbyte)
       - [mining](#mining)
       - [peerCount](#peercount)
       - [peerList (TODO)](#peerlist)
@@ -1117,7 +1117,45 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"minerThreads","params":[2],"id":
 
 #### minFeePerByte
 
-(TODO)
+Returns or sets the minimum fee per byte.
+
+When no parameter is given, it returns the current minimum fee per byte. When a value is given as parameter, it sets the minimum fee per byte to that value.
+
+##### Parameters
+
+1. [`Integer`](#simple-types) (optional) - The new minimum fee per byte.
+
+##### Returns
+
+[`Integer`](#simple-types) - The current minimum fee per byte.
+
+##### Example (getting the current minimum fee per byte)
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"minFeePerByte","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": 0,
+    "id": 1
+}
+```
+
+##### Example (setting a new minimum fee per byte)
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"minFeePerByte","params":[1],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": 1,
+    "id": 1
+}
+```
 
 ***
 
