@@ -31,7 +31,7 @@
       - [hashrate](#hashrate)
       - [log](#log)
       - [mempool](#mempool)
-      - [mempoolContent (TODO)](#mempoolcontent)
+      - [mempoolContent](#mempoolcontent)
       - [minerAddress (TODO)](#mineraddress)
       - [minerThreads (TODO)](#minerthreads)
       - [minFeePerByte (TODO)](#minfeeperbyte)
