@@ -38,8 +38,8 @@
       - [mining](#mining)
       - [peerCount](#peercount)
       - [peerList](#peerlist)
-      - [peerState (TODO)](#peerstate)
-      - [pool (TODO)](#pool)
+      - [peerState](#peerstate)
+      - [pool](#pool)
       - [poolConfirmedBalance (TODO)](#poolconfirmedbalance)
       - [poolConnectionState (TODO)](#poolconnectionstate)
       - [sendRawTransaction](#sendrawtransaction)
@@ -1313,7 +1313,45 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"peerState","params":["wss://seed
 
 #### pool
 
-(TODO)
+Returns or sets the mining pool.
+
+When no parameter is given, it returns the current mining pool. When a value is given as parameter, it sets the mining pool to that value.
+
+##### Parameters
+
+1. [`String`](#simple-types) or `Boolean` (optional) - The mining pool connection string (url:port) or boolean to enable/disable pool mining.
+
+##### Returns
+
+[`String`](#simple-types) or `null` - The mining pool connection string, or `null` if not enabled.
+
+##### Example (getting the current mining pool)
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"pool","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": "test-pool.nimiq.watch:8443",
+    "id": 1
+}
+```
+
+##### Example (setting a new mining pool)
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"pool","params":["us.sushipool.com:443"],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": "us.sushipool.com:443",
+    "id": 1
+}
+```
 
 ***
 
