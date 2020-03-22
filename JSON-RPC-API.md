@@ -33,7 +33,7 @@
       - [mempool](#mempool)
       - [mempoolContent](#mempoolcontent)
       - [minerAddress](#mineraddress)
-      - [minerThreads (TODO)](#minerthreads)
+      - [minerThreads](#minerthreads)
       - [minFeePerByte (TODO)](#minfeeperbyte)
       - [mining](#mining)
       - [peerCount](#peercount)
@@ -1073,7 +1073,45 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"minerAddress","params":[],"id":1
 
 #### minerThreads
 
-(TODO)
+Returns or sets the number of CPU threads for the miner.
+
+When no parameter is given, it returns the current number of miner threads. When a value is given as parameter, it sets the number of miner threads to that value.
+
+##### Parameters
+
+1. [`Integer`](#simple-types) (optional) - The number of threads to allocate for mining.
+
+##### Returns
+
+[`Integer`](#simple-types) - The current number of miner threads.
+
+##### Example (getting the current number of threads)
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"minerThreads","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": 1,
+    "id": 1
+}
+```
+
+##### Example (setting a new number of threads)
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"minerThreads","params":[2],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "result": 2,
+    "id": 1
+}
+```
 
 ***
 
