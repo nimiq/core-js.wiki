@@ -167,8 +167,8 @@ Details on a peer.
 - `timeOffset`: [`Integer`](#simple-types) (optional) - time offset with the peer (in miliseconds).
 - `headHash`: [`String`](#simple-types) (optional) - hash of the head block of the peer.
 - `latency`: [`Integer`](#simple-types) (optional) - latency to the peer.
-- `rx`: [`Integer`](#simple-types) (optional) - ?.
-- `tx`: [`Integer`](#simple-types) (optional) - ?.
+- `rx`: [`Integer`](#simple-types) (optional) - received bytes.
+- `tx`: [`Integer`](#simple-types) (optional) - sent bytes.
 
 ### Methods
 
