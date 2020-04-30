@@ -365,7 +365,7 @@ Returns details for the account of given address.
 
 ##### Parameters
 
-1. `Address` - Address to check for balance.
+1. `Address` - Address to get account details.
 
 ```js
 params: [
@@ -380,7 +380,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getBalance","params":["ad25610feb43d75307763d3f010822a757027429"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"getAccount","params":["ad25610feb43d75307763d3f010822a757027429"],"id":1}'
 
 // Result
 {
