@@ -491,7 +491,7 @@ Returns information about a block by block number.
 
 ```js
 params: [
-  "14c91f6d6f3a0b62271e546bb09461231ab7e4d1ddc2c3e1b93de52d48a1da87",
+  76415,
   false
 ]
 ```
