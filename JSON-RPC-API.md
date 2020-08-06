@@ -122,6 +122,7 @@ Details on a block.
 - `size`: [`Integer`](#simple-types) - Block size in byte.
 - `timestamp`: [`Integer`](#simple-types) - UNIX timestamp of the block
 - `transactions`: `Array` - Array of transactions. Either represented by the transaction hash or a [`Transaction`](#transaction) object.
+- `confirmations`: [`Integer`](#simple-types) (optional, default: `0`) - Number of confirmations on the block.
 
 ##### `Transaction`
 Details on a transaction.
